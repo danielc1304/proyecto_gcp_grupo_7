@@ -1,0 +1,23 @@
+steps:
+  - name: node:22
+    entrypoint: bash
+    args:
+      - -c
+      - |
+        cd web
+        export VITE_FLEETMONITOR_API_URL="${_GATEWAY_URL}"
+        export VITE_FLEETMONITOR_API_KEY="${_API_KEY}"
+        npm ci
+        npm audit --audit-level=high
+        npm run build
+  - name: node:22
+    entrypoint: bash
+    args:
+      - -c
+      - cd web && npx --yes firebase-tools deploy --only hosting --project "$PROJECT_ID" --non-interactive
+substitutions:
+  _GATEWAY_URL: https://YOUR_GATEWAY_HOST
+  _API_KEY: REPLACE_WITH_REFERRER_RESTRICTED_API_KEY
+options:
+  logging: CLOUD_LOGGING_ONLY
+timeout: 1200s

@@ -1,0 +1,32 @@
+steps:
+  - name: node:22
+    entrypoint: bash
+    args:
+      - -c
+      - cd web && npm ci && npm audit --audit-level=high && npm run build
+  - name: python:3.12-slim
+    entrypoint: bash
+    args:
+      - -c
+      - |
+        python -m pip install -r requirements-dev.txt -r functions/alert_email/requirements.txt
+        python -m pytest tests functions/alert_email
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -t
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/fleetmonitor:${_TAG}
+      - .
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/fleetmonitor:${_TAG}
+images:
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/fleetmonitor:${_TAG}
+substitutions:
+  _REGION: us-central1
+  _REPOSITORY: fleetmonitor
+  _TAG: manual
+options:
+  logging: CLOUD_LOGGING_ONLY
+timeout: 1200s

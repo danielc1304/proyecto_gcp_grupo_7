@@ -1,0 +1,12 @@
+project_id             = "TU_PROJECT_ID"
+region                 = "us-central1"
+firestore_location     = "nam5"
+bigquery_location      = "US"
+image_tag              = "v1"
+db_tier                = "db-f1-micro"
+db_availability_type    = "ZONAL"
+speed_limit_kph         = 80
+alert_email_from       = "FleetMonitor <alerts@example.com>"
+alert_email_to         = "operations@example.com"
+allowed_upload_origins = ["http://localhost:5173"]
+allowed_web_origins    = ["https://YOUR_GCP_PROJECT_ID.web.app"]

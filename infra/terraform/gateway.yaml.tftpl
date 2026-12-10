@@ -1,0 +1,145 @@
+swagger: "2.0"
+info:
+  title: FleetMonitor API
+  description: API de telemetría, inventario y evidencias de FleetMonitor.
+  version: "1.0.0"
+schemes:
+  - https
+produces:
+  - application/json
+consumes:
+  - application/json
+securityDefinitions:
+  api_key:
+    type: apiKey
+    name: key
+    in: query
+security:
+  - api_key: []
+x-google-backend:
+  address: ${backend_url}
+  path_translation: APPEND_PATH_TO_ADDRESS
+paths:
+  /healthz:
+    get:
+      operationId: health
+      responses:
+        "200":
+          description: Servicio disponible.
+  /v1/telemetry:
+    post:
+      operationId: ingestTelemetry
+      parameters:
+        - in: body
+          name: body
+          required: true
+          schema:
+            type: object
+      responses:
+        "202":
+          description: Telemetría persistida.
+  /v1/config:
+    get:
+      operationId: getPublicConfig
+      responses:
+        "200":
+          description: Parámetros públicos del servicio.
+  /v1/positions:
+    get:
+      operationId: listPositions
+      responses:
+        "200":
+          description: Última posición de cada vehículo.
+    options:
+      operationId: optionsPositions
+      security: []
+      responses:
+        "200":
+          description: Preflight CORS.
+  /v1/vehicles/{vehicle_id}/position:
+    get:
+      operationId: getPosition
+      parameters:
+        - name: vehicle_id
+          in: path
+          required: true
+          type: string
+      responses:
+        "200":
+          description: Última posición del vehículo.
+    options:
+      operationId: optionsVehiclePosition
+      security: []
+      parameters:
+        - name: vehicle_id
+          in: path
+          required: true
+          type: string
+      responses:
+        "200":
+          description: Preflight CORS.
+  /v1/vehicles:
+    post:
+      operationId: createVehicle
+      parameters:
+        - in: body
+          name: body
+          required: true
+          schema:
+            type: object
+      responses:
+        "201":
+          description: Vehículo creado.
+  /v1/drivers:
+    post:
+      operationId: createDriver
+      parameters:
+        - in: body
+          name: body
+          required: true
+          schema:
+            type: object
+      responses:
+        "201":
+          description: Chofer creado.
+  /v1/assignments:
+    post:
+      operationId: createAssignment
+      parameters:
+        - in: body
+          name: body
+          required: true
+          schema:
+            type: object
+      responses:
+        "201":
+          description: Asignación creada.
+  /v1/assignments/{assignment_id}/close:
+    post:
+      operationId: closeAssignment
+      parameters:
+        - name: assignment_id
+          in: path
+          required: true
+          type: string
+      responses:
+        "200":
+          description: Asignación cerrada.
+  /v1/evidence/upload-policy:
+    post:
+      operationId: createEvidenceUploadPolicy
+      parameters:
+        - in: body
+          name: body
+          required: true
+          schema:
+            type: object
+      responses:
+        "200":
+          description: Política firmada de carga directa a Cloud Storage.
+    options:
+      operationId: optionsEvidenceUploadPolicy
+      security: []
+      responses:
+        "200":
+          description: Preflight CORS.

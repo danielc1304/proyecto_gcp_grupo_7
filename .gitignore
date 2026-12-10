@@ -1,0 +1,28 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+terraform.tfvars
+*.egg-info/
+dist/
+build/
+web/node_modules/
+web/dist/
+web/.env
+web/.env.*
+!web/.env.example
+web/.firebaserc
+ground_truth.csv
+
+# Entorno de pruebas local (no formar parte del proyecto)
+.venv-test/
+
+# Documento de entrega: contiene los correos institucionales de los integrantes
+# del equipo. Se excluye del repositorio PÚBLICO para no exponer datos personales.
+proyecto-final-cloud-grupo-7.docx

@@ -1,0 +1,17 @@
+{
+  "name": "FleetMonitor Operaciones",
+  "short_name": "FleetMonitor",
+  "description": "Monitoreo de telemetría y evidencias de la flota",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f6f2",
+  "theme_color": "#10242c",
+  "icons": [
+    {
+      "src": "/fleetmonitor-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+.git
+.env
+.venv
+__pycache__
+.pytest_cache
+web
+analytics
+functions
+scripts
+tests
+*.docx
+infra
